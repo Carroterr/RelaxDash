@@ -1,0 +1,13 @@
+# Godot 4+ generated cache and imported translations
+.godot/
+*.translation
+
+# Godot local export and temporary files
+export.cfg
+export_credentials.cfg
+*.tmp
+.nomedia
+
+# Temporary DLL copies created by Godot 4.2+
+~*.dll
+.vscode

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ChirpEvent" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://addons/chirp/resources/chirp_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://addons/chirp/resources/chirp_instrument.gd" id="2_instrument"]
+[ext_resource type="AudioStream" path="res://demo/Music/しゃろう - 223 AM.mp3" id="3_song"]
+
+[sub_resource type="Resource" id="Resource_song"]
+script = ExtResource("2_instrument")
+streams = Array[AudioStream]([ExtResource("3_song")])
+
+[resource]
+script = ExtResource("1_event")
+instruments = Array[ExtResource("2_instrument")]([SubResource("Resource_song")])
+sheet_mode = 2
