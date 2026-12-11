@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://biajdhb1cr5b7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_song"]
+bg_color = Color(1, 0.966, 0.903, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.149, 0.129, 0.145, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 15
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_selected"]
+bg_color = Color(0.977, 0.707, 0.793, 1)
+border_width_left = 4
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.149, 0.129, 0.145, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 15
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.994, 0.879, 0.677, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.149, 0.129, 0.145, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 15
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.561, 0.231, 0.346, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 14
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 12
+expand_margin_left = -4.0
+expand_margin_top = -4.0
+expand_margin_right = -4.0
+expand_margin_bottom = -4.0
+
+[node name="SongCard" type="Button" unique_id=1328654233]
+custom_minimum_size = Vector2(0, 66)
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_song")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_selected")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_selected")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+toggle_mode = true
+
+[node name="Inset" type="MarginContainer" parent="." unique_id=1532756164]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+
+[node name="Contents" type="HBoxContainer" parent="Inset" unique_id=1436105449]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Track" type="VBoxContainer" parent="Inset/Contents" unique_id=1566250747]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Title" type="Label" parent="Inset/Contents/Track" unique_id=1165436597]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.149, 0.129, 0.145, 1)
+theme_override_font_sizes/font_size = 19
+text_overrun_behavior = 3
+
+[node name="Artist" type="Label" parent="Inset/Contents/Track" unique_id=210357623]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.25, 0.27, 1)
+theme_override_font_sizes/font_size = 13
+text_overrun_behavior = 3
+
+[node name="SelectedMark" type="Label" parent="Inset/Contents" unique_id=1640948758]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(19, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.149, 0.129, 0.145, 1)
+theme_override_font_sizes/font_size = 18
+text = "✓"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,19 +1,23 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://d08exsauedi53"]
 
-[ext_resource type="Script" path="res://demo/runner_demo.gd" id="1_runner"]
+[ext_resource type="Script" uid="uid://b4414karkdo7w" path="res://demo/runner_demo.gd" id="1_runner"]
 [ext_resource type="Resource" path="res://demo/Music/しゃろう - 223 AM.tres" id="2_music"]
 
-[node name="RunnerDemo" type="Node2D"]
+[node name="RunnerDemo" type="Node2D" unique_id=1300410745]
 script = ExtResource("1_runner")
 music_event = ExtResource("2_music")
 
-[node name="Ground" type="Polygon2D" parent="."]
+[node name="RunCamera" type="Camera2D" parent="." unique_id=1438628148]
+anchor_mode = 0
+process_callback = 0
+
+[node name="Ground" type="Polygon2D" parent="RunCamera" unique_id=2072736670]
 z_index = -1
 position = Vector2(0, 472)
 color = Color(0.17, 0.14, 0.16, 1)
 polygon = PackedVector2Array(0, 0, 360, 0, 360, 168, 0, 168)
 
-[node name="Player" type="Polygon2D" parent="."]
-position = Vector2(120, 454)
-color = Color(0.87, 0.30, 0.48, 1)
+[node name="Player" type="Polygon2D" parent="." unique_id=1370198495]
+position = Vector2(56, 454)
+color = Color(0.87, 0.3, 0.48, 1)
 polygon = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)

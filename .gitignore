@@ -11,3 +11,6 @@ export_credentials.cfg
 # Temporary DLL copies created by Godot 4.2+
 ~*.dll
 .vscode
+
+# Project-local Codex connection settings can contain the Godot-MCP bearer token.
+/.codex/config.toml

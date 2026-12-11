@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://c1gle616ledj3"]
+
+[ext_resource type="Script" uid="uid://dry66rda0aw61" path="res://demo/start_screen.gd" id="1_screen"]
+[ext_resource type="Script" uid="uid://baj4n68o6x24i" path="res://demo/menu_icon_button.gd" id="2_icon"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_icon"]
+
+[sub_resource type="Theme" id="Theme_menu"]
+Button/styles/disabled = SubResource("StyleBoxEmpty_icon")
+Button/styles/focus = SubResource("StyleBoxEmpty_icon")
+Button/styles/hover = SubResource("StyleBoxEmpty_icon")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_icon")
+Button/styles/normal = SubResource("StyleBoxEmpty_icon")
+Button/styles/pressed = SubResource("StyleBoxEmpty_icon")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drawer"]
+bg_color = Color(0.98, 0.94, 0.86, 1)
+border_width_right = 4
+border_color = Color(0.149, 0.129, 0.145, 1)
+shadow_color = Color(0.149, 0.129, 0.145, 0.26)
+shadow_size = 4
+shadow_offset = Vector2(2, 0)
+
+[node name="StartScreen" type="Control" unique_id=1430585265]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_screen")
+
+[node name="PreviewTimer" type="Timer" parent="." unique_id=1137453006]
+process_mode = 3
+wait_time = 12.0
+one_shot = true
+ignore_time_scale = true
+
+[node name="Menu" type="Control" parent="." unique_id=361545928]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_menu")
+
+[node name="Home" type="Control" parent="Menu" unique_id=133330310]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Paper" type="ColorRect" parent="Menu/Home" unique_id=1771548613]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.98, 0.94, 0.86, 1)
+
+[node name="PlayButton" type="Button" parent="Menu/Home" unique_id=1618992447]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.0
+offset_top = -59.0
+offset_right = 59.0
+offset_bottom = 59.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../SongsButton")
+focus_neighbor_bottom = NodePath("../SongsButton")
+focus_next = NodePath("../SongsButton")
+focus_previous = NodePath("../SongsButton")
+mouse_default_cursor_shape = 2
+accessibility_name = "开始游戏"
+script = ExtResource("2_icon")
+
+[node name="SongsButton" type="Button" parent="Menu/Home" unique_id=1481221026]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -84.0
+offset_right = 72.0
+offset_bottom = -28.0
+grow_vertical = 0
+focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_right = NodePath("../PlayButton")
+focus_next = NodePath("../PlayButton")
+focus_previous = NodePath("../PlayButton")
+mouse_default_cursor_shape = 2
+accessibility_name = "选歌"
+script = ExtResource("2_icon")
+symbol = 1
+
+[node name="SongOverlay" type="Control" parent="Menu" unique_id=2075924538]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="OutsideButton" type="Button" parent="Menu/SongOverlay" unique_id=1687601063]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+accessibility_name = "关闭选歌"
+
+[node name="Shade" type="ColorRect" parent="Menu/SongOverlay/OutsideButton" unique_id=1146384658]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.149, 0.129, 0.145, 0.28)
+
+[node name="Drawer" type="Panel" parent="Menu/SongOverlay" unique_id=1746393467]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.8
+anchor_bottom = 1.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_drawer")
+
+[node name="SongScroll" type="ScrollContainer" parent="Menu/SongOverlay/Drawer" unique_id=1554576936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 48.0
+offset_right = -19.0
+offset_bottom = -103.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+scroll_deadzone = 8
+
+[node name="SongList" type="VBoxContainer" parent="Menu/SongOverlay/Drawer/SongScroll" unique_id=479004727]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="CloseSongsButton" type="Button" parent="Menu/SongOverlay/Drawer" unique_id=873145510]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -84.0
+offset_right = 72.0
+offset_bottom = -28.0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+accessibility_name = "关闭选歌"
+script = ExtResource("2_icon")
+symbol = 2
