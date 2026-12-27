@@ -1,0 +1,20 @@
+{
+  "name": "relaxdash-xiaopai-art",
+  "private": true,
+  "scripts": {
+    "export:base": "node export.cjs",
+    "check:base": "node export.cjs --check",
+    "export:walk-beat": "node walk_beat.cjs",
+    "check:walk-beat": "node walk_beat.cjs --check",
+    "export:ride": "node ride.cjs",
+    "check:ride": "node ride.cjs --check",
+    "export:balloon": "node balloon.cjs",
+    "check:balloon": "node balloon.cjs --check",
+    "check:rig": "node skating/check_rig.cjs",
+    "export:skating": "node skating/export.cjs",
+    "check:skating": "node skating/export.cjs --check"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
+  }
+}

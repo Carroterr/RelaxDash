@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dnkyrqawkqexd"
+path="res://.godot/imported/しゃろう - 週末京都現実逃避.mp3-2567339e2d46650a52d1dbf8b14eb20a.mp3str"
+
+[deps]
+
+source_file="res://demo/Music/しゃろう - 週末京都現実逃避.mp3"
+dest_files=["res://.godot/imported/しゃろう - 週末京都現実逃避.mp3-2567339e2d46650a52d1dbf8b14eb20a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

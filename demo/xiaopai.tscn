@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dmm71p8aj3cnl" path="res://demo/xiaopai.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bqu4hf07krx0g" path="res://assets/characters/xiaopai_motion.png" id="2_motion"]
+[ext_resource type="Texture2D" uid="uid://nfuye6vylnj2" path="res://assets/characters/xiaopai_balloon.png" id="3_balloon"]
+[ext_resource type="Texture2D" path="res://assets/characters/xiaopai_ride.png" id="4_ride"]
+[ext_resource type="Script" path="res://demo/skating/pogo_wind.gd" id="5_wind"]
+[ext_resource type="Texture2D" path="res://assets/characters/xiaopai_walk_beat.png" id="6_walk_beat"]
+[ext_resource type="Texture2D" path="res://assets/characters/xiaopai_balloon_beat.png" id="7_balloon_beat"]
+
+[node name="Xiaopai" type="Sprite2D"]
+texture_filter = 2
+texture = ExtResource("2_motion")
+centered = false
+offset = Vector2(-120, -249)
+hframes = 16
+vframes = 14
+frame = 216
+script = ExtResource("1_script")
+
+[node name="WalkBeat" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("6_walk_beat")
+centered = false
+offset = Vector2(-120, -249)
+hframes = 12
+vframes = 12
+
+[node name="Ride" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("4_ride")
+centered = false
+offset = Vector2(-120, -249)
+hframes = 8
+vframes = 6
+
+[node name="WindBack" type="Node2D" parent="Ride"]
+visible = false
+z_index = -1
+script = ExtResource("5_wind")
+
+[node name="WindFront" type="Node2D" parent="Ride"]
+visible = false
+z_index = 1
+script = ExtResource("5_wind")
+foreground = true
+
+[node name="Balloon" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("3_balloon")
+centered = false
+offset = Vector2(-180, -405)
+hframes = 8
+vframes = 6
+
+[node name="Beat" type="Sprite2D" parent="Balloon"]
+visible = false
+texture = ExtResource("7_balloon_beat")
+centered = false
+offset = Vector2(-180, -405)
+hframes = 8
+vframes = 9

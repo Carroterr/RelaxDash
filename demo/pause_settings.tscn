@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://demo/pause_settings.gd" id="1_settings"]
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="SystemFont" id="Body"]
+font_names = PackedStringArray("Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC")
+
+[sub_resource type="SystemFont" id="Bold"]
+font_names = PackedStringArray("Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC")
+font_weight = 700
+
+[sub_resource type="Theme" id="SettingsTheme"]
+default_font = SubResource("Bold")
+Button/styles/normal = SubResource("Empty")
+Button/styles/hover = SubResource("Empty")
+Button/styles/pressed = SubResource("Empty")
+Button/styles/hover_pressed = SubResource("Empty")
+Button/styles/focus = SubResource("Empty")
+Button/styles/disabled = SubResource("Empty")
+Label/colors/font_color = Color(0.149, 0.129, 0.145, 1)
+
+[node name="Settings" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("SettingsTheme")
+script = ExtResource("1_settings")
+
+[node name="SettingsButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.0
+offset_top = 22.0
+offset_right = -18.0
+offset_bottom = 80.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+accessibility_name = "设置"
+accessibility_controls_nodes = Array[NodePath]([NodePath("../Modal")])
+
+[node name="Modal" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.192, 0.129, 0.184, 0.53)
+
+[node name="Paper" type="Control" parent="Modal"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -128.0
+offset_right = 144.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(144, 128)
+mouse_filter = 0
+
+[node name="Title" type="Label" parent="Modal/Paper"]
+layout_mode = 0
+offset_top = 11.0
+offset_right = 288.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 24
+text = "设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QteToggle" type="Button" parent="Modal/Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 18.0
+offset_top = 64.0
+offset_right = 270.0
+offset_bottom = 120.0
+focus_neighbor_left = NodePath("../CloseSettings")
+focus_neighbor_top = NodePath("../CloseSettings")
+focus_neighbor_right = NodePath("../CloseSettings")
+focus_neighbor_bottom = NodePath("../CloseSettings")
+focus_next = NodePath("../CloseSettings")
+focus_previous = NodePath("../CloseSettings")
+mouse_default_cursor_shape = 2
+accessibility_name = "QTE 提示"
+accessibility_description = "拍点重合时按下。按住至少 220 毫秒后，踩拍松开也能得分。每个新拍加 100 分，拍外操作扣 50 分。停手满 5 秒扣 100 分，此后每秒再扣 100 分。"
+toggle_mode = true
+
+[node name="Name" type="Label" parent="Modal/Paper/QteToggle"]
+layout_mode = 0
+offset_left = 17.0
+offset_right = 151.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 20
+text = "QTE 提示"
+vertical_alignment = 1
+
+[node name="Timing" type="Label" parent="Modal/Paper"]
+layout_mode = 0
+offset_top = 184.0
+offset_right = 288.0
+offset_bottom = 212.0
+theme_override_font_sizes/font_size = 17
+text = "拍点重合时按下，长按后踩拍松开"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tip" type="Label" parent="Modal/Paper"]
+layout_mode = 0
+offset_top = 211.0
+offset_right = 288.0
+offset_bottom = 235.0
+theme_override_colors/font_color = Color(0.322, 0.239, 0.263, 1)
+theme_override_fonts/font = SubResource("Body")
+theme_override_font_sizes/font_size = 14
+text = "拍外扣 50，停手满 5 秒起每秒扣 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseSettings" type="Button" parent="Modal/Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 230.0
+offset_top = 7.0
+offset_right = 280.0
+offset_bottom = 57.0
+focus_neighbor_left = NodePath("../QteToggle")
+focus_neighbor_top = NodePath("../QteToggle")
+focus_neighbor_right = NodePath("../QteToggle")
+focus_neighbor_bottom = NodePath("../QteToggle")
+focus_next = NodePath("../QteToggle")
+focus_previous = NodePath("../QteToggle")
+mouse_default_cursor_shape = 2
+accessibility_name = "关闭设置，返回暂停界面"

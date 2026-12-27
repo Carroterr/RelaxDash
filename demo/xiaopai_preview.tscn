@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://demo/xiaopai_preview.gd" id="1_preview"]
+[ext_resource type="PackedScene" path="res://demo/xiaopai.tscn" id="2_player"]
+
+[node name="XiaopaiPreview" type="Node2D"]
+script = ExtResource("1_preview")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(183, 426)
+scale = Vector2(1.1, 1.1)
+
+[node name="Hint" type="Label" parent="."]
+offset_top = 4.0
+offset_right = 360.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.16, 0.13, 0.14, 1)
+theme_override_font_sizes/font_size = 14
+text = "按住加速　上划起跳　空中点按或下划"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Renderers" type="HBoxContainer" parent="."]
+offset_left = 24.0
+offset_top = 34.0
+offset_right = 336.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Modes" type="HFlowContainer" parent="."]
+mouse_filter = 2
+offset_left = 24.0
+offset_top = 494.0
+offset_right = 336.0
+offset_bottom = 614.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+alignment = 1

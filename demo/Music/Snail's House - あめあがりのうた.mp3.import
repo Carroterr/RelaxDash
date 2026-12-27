@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dktffl1y1c504"
+path="res://.godot/imported/Snail's House - あめあがりのうた.mp3-442270bedac09caf1c8cef233f325081.mp3str"
+
+[deps]
+
+source_file="res://demo/Music/Snail's House - あめあがりのうた.mp3"
+dest_files=["res://.godot/imported/Snail's House - あめあがりのうた.mp3-442270bedac09caf1c8cef233f325081.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -12,8 +12,59 @@
 script = ExtResource("2_instrument")
 streams = Array[AudioStream]([ExtResource("3_song")])
 
+[sub_resource type="Resource" id="Resource_walk_01"]
+script = ExtResource("4_6aupm")
+name = "walk.skip"
+position = 0.0
+
+[sub_resource type="Resource" id="Resource_walk_02"]
+script = ExtResource("4_6aupm")
+name = "walk.scooter"
+position = 12.0
+
+[sub_resource type="Resource" id="Resource_walk_03"]
+script = ExtResource("4_6aupm")
+name = "walk.skates"
+position = 22.667
+
+[sub_resource type="Resource" id="Resource_walk_04"]
+script = ExtResource("4_6aupm")
+name = "walk.scooter"
+position = 44.0
+
+[sub_resource type="Resource" id="Resource_walk_05"]
+script = ExtResource("4_6aupm")
+name = "walk.pogo"
+position = 65.333
+
+[sub_resource type="Resource" id="Resource_walk_06"]
+script = ExtResource("4_6aupm")
+name = "walk.skip"
+position = 86.667
+
+[sub_resource type="Resource" id="Resource_walk_07"]
+script = ExtResource("4_6aupm")
+name = "walk.scooter"
+position = 108.0
+
+[sub_resource type="Resource" id="Resource_walk_08"]
+script = ExtResource("4_6aupm")
+name = "walk.pogo"
+position = 129.333
+
+[sub_resource type="Resource" id="Resource_walk_09"]
+script = ExtResource("4_6aupm")
+name = "walk.skates"
+position = 150.667
+
+[sub_resource type="Resource" id="Resource_walk_10"]
+script = ExtResource("4_6aupm")
+name = "walk.skip"
+position = 172.0
+
 [resource]
 script = ExtResource("1_event")
 instruments = Array[ExtResource("2_instrument")]([SubResource("Resource_song")])
 sheet_mode = 2
+markers = Array[ExtResource("4_6aupm")]([SubResource("Resource_walk_01"), SubResource("Resource_walk_02"), SubResource("Resource_walk_03"), SubResource("Resource_walk_04"), SubResource("Resource_walk_05"), SubResource("Resource_walk_06"), SubResource("Resource_walk_07"), SubResource("Resource_walk_08"), SubResource("Resource_walk_09"), SubResource("Resource_walk_10")])
 metadata/preview_start_seconds = 30.0

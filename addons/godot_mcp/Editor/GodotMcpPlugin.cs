@@ -17,6 +17,7 @@ using com.IvanMurzak.Godot.MCP.MainThreadDispatch;
 using com.IvanMurzak.Godot.MCP.Reload;
 using com.IvanMurzak.Godot.MCP.Tools;
 using com.IvanMurzak.Godot.MCP.UI;
+using McpServerConsts = com.IvanMurzak.McpPlugin.Common.Consts.MCP.Server;
 
 namespace com.IvanMurzak.Godot.MCP
 {
@@ -404,7 +405,19 @@ namespace com.IvanMurzak.Godot.MCP
         void StartLocalServerIfRequested(GodotMcpConnection connection)
         {
             var flag = GodotMcpConfig.NormalizeEnv(OS.GetEnvironment(GodotMcpEnv.StartServer));
-            if (!string.Equals(flag, "true", System.StringComparison.OrdinalIgnoreCase) && flag != "1")
+            // Direct editor launches lack the launcher's flag. Only start the project's
+            // authenticated loopback server by default. An explicit flag takes precedence.
+            if (flag == null)
+            {
+                var config = connection.Config;
+                if (DisplayServer.GetName() == "headless"
+                    || config.ActiveMode != GodotMcpConnectionMode.Custom
+                    || config.ResolveCustomHost() != $"{GodotProjectIdentity.LocalLoopbackHost}:{config.LocalServerPort}"
+                    || config.ActiveAuthOption != McpServerConsts.AuthOption.token
+                    || string.IsNullOrWhiteSpace(config.ResolveCustomToken()))
+                    return;
+            }
+            else if (!string.Equals(flag, "true", System.StringComparison.OrdinalIgnoreCase) && flag != "1")
                 return;
             if (connection.Config.ActiveMode != GodotMcpConnectionMode.Custom)
             {
